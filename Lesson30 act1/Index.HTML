@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Withdrawal</title>
+    <style>
+        body {
+            max-width: 600px;
+            margin: 40px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            margin: 12px 0;
+        }
+
+        label {
+            display: inline-block;
+            width: 110px;
+        }
+
+        input {
+            padding: 6px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+
+        #message {
+            min-height: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lucky Withdrawal</h1>
+    <p>Welcome to the Lucky Withdrawal page! Here you can find information about our services and how to make a withdrawal.</p>
+    <div class="box">
+      <label for="nameInput">Name:</label>
+      <input type="text" id="nameInput" name="name">
+    </div>
+    <div class="box">
+      <label for="guessInput">Lucky Number:</label>
+      <input type="number" id="guessInput" name="guess">
+    </div>
+    <button type="button" onclick="checkLuckyNumber()">Check Your Luck</button>
+    <p id="message"></p>
+    <script>
+        var second = 0;
+        setInterval(function() {
+            second++;
+            console.log("Seconds elapsed: " + second);
+        }, 1000);
+
+        function checkLuckyNumber() {
+            var name = document.getElementById("nameInput").value;
+            var guess = Number(document.getElementById("guessInput").value);
+            var message = document.getElementById("message");
+
+            if (name.trim() == ""){
+                message.textContent = "Please enter your name.";
+            } else if (document.getElementById("guess").value == "") {
+                message.textContent = "Please enter your lucky number.";
+            } else if (!Number.isInteger(guess) || guess < 1 || guess > 10) {
+                message.textContent = "Please enter a lucky number between 1 and 10.";
+            } else {
+                var luckyNumber = Math.floor(Math.random() * 10) + 1;
+
+                if (guess == luckyNumber) {
+                    message.textContent = "Congratulations " + name + "! You guessed the lucky number " + luckyNumber + "!";
+                } else {
+                    message.textContent = "Sorry " + name + ", the lucky number was " + luckyNumber + ". Better luck next time!";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
