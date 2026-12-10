@@ -1,0 +1,55 @@
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d6efd, #0a1f44);
+}
+
+.social-link {
+    background: linear-gradient(135deg, #0d6efd, #0a1f44);
+    border: 0;
+    color: #fff;
+    transition: box-shadow 0.2s ease;
+}
+
+.social-link:hover {
+    background: linear-gradient(135deg, #0a58ca, #071630);
+    color: #fff;
+    animation: jump 0.5s ease infinite;
+    box-shadow: 0 0.5rem 1rem rgba(10, 31, 68, 0.3);
+}
+
+.linkedin-link {
+    background: linear-gradient(135deg, #d4a017, #8a6500);
+}
+
+.linkedin-link:hover {
+    background: linear-gradient(135deg, #b8860b, #654b00);
+    box-shadow: 0 0.5rem 1rem rgba(138, 101, 0, 0.3);
+}
+
+.youtube-link {
+    background: linear-gradient(135deg, #ff4d4d, #8b0000);
+}
+
+.youtube-link:hover {
+    background: linear-gradient(135deg, #e60000, #5c0000);
+    box-shadow: 0 0.5rem 1rem rgba(139, 0, 0, 0.3);
+}
+
+.instagram-link {
+    background: linear-gradient(135deg, #ff6ec7, #8a2be2);
+}
+
+.instagram-link:hover {
+    background: linear-gradient(135deg, #e649ad, #6f20b5);
+    box-shadow: 0 0.5rem 1rem rgba(138, 43, 226, 0.3);
+}
+
+@keyframes jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
