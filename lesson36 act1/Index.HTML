@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Simple Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="container">
+        <div id="calculator">
+            <div id="result">
+                <div id="history"><span id="history-value"></span></div>
+                <div id="output"><span id="output-value"></span></div>
+            </div>
+                <div id="keyboard">
+                    <button class="operator" id="clear">AC</button>
+                    <button class="operator" id="backspace">CE</button>
+                    <button class="operator" id="%">%</button>
+                    <button class="operator" id="/">/</button>
+                    <button class="number" id="7">7</button>
+                    <button class="number" id="8">8</button>
+                    <button class="number" id="9">9</button>
+                    <button class="operator" id="*">*</button>
+                    <button class="number" id="4">4</button>
+                    <button class="number" id="5">5</button>
+                    <button class="number" id="6">6</button>
+                    <button class="operator" id="-">-</button>
+                    <button class="number" id="1">1</button>
+                    <button class="number" id="2">2</button>
+                    <button class="number" id="3">3</button>
+                    <button class="operator" id="+">+</button>
+                    <button class="number" id="0">0</button>
+                    <button class="number" id=".">.</button>
+                    <button class="operator" id="=">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function getHistory() {
+            return document.getElementById("history-value").innerText;
+        }
+
+        function printHistory(num) {
+            document.getElementById("history-value").innerText = num;
+        }
+
+        function getOutput() {
+            return document.getElementById("output-value").innerText;
+        }
+
+        function printOutput(num) {
+            if (num === "") {
+                document.getElementById("output-value").innerText = "";
+            } else {
+                document.getElementById("output-value").innerText = getFormattedNumber(num);
+            }
+        }
+
+        function getFormattedNumber(num) {
+            if (num === "-") {
+                return "";
+            }
+            var n = Number(num);
+            return n.toLocaleString("en");
+        }
+
+        function reverseNumberFormat(num) {
+            return Number(num.replace(/,/g, ""));
+        }
+
+        var operators = document.getElementsByClassName("operator");
+        for (var i = 0; i < operators.length; i++) {
+            operators[i].addEventListener("click", function () {
+                if (this.id === "clear") {
+                    printHistory("");
+                    printOutput("");
+                } else if (this.id === "backspace") {
+                    var output = reverseNumberFormat(getOutput()).toString();
+                    output = output.substr(0, output.length - 1);
+                    printOutput(output);
+                } else {
+                    var output = getOutput();
+                    var history = getHistory();
+
+                    if (output === "" && /[+\-*/%]$/.test(history)) {
+                        history = history.slice(0, -1);
+                    }
+
+                    if (output !== "" || history !== "") {
+                        if (output !== "") {
+                            history = history + reverseNumberFormat(output);
+                        }
+
+                        if (this.id === "=") {
+                            var result = eval(history);
+                            printOutput(result);
+                            printHistory("");
+                        } else {
+                            printHistory(history + this.id);
+                            printOutput("");
+                        }
+                    }
+                }
+            });
+        }
+
+        var numbers = document.getElementsByClassName("number");
+        for (var j = 0; j < numbers.length; j++) {
+            numbers[j].addEventListener("click", function () {
+                var output = getOutput().replace(/,/g, "");
+                if (this.id === "." && output.indexOf(".") !== -1) {
+                    return;
+                }
+                if (output === "" && this.id === ".") {
+                    output = "0";
+                }
+                output = output + this.id;
+                printOutput(output);
+            });
+        }
+
+    </script>
+</body>
+</html>
