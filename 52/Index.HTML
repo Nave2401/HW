@@ -1,26 +1,119 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Kavish's Bank App</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Event Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+        .form-card {
+            max-width: 420px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin: 0 auto;
+            padding: 25px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+        }
+        input,
+        select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+        button:hover {
+            background-color: #1e40af;
+        }
+        #feedback {
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+        .success {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 6px;
+        }
+    </style>
 </head>
 <body>
-    <div id="app">
-        <h1 id="app-title">Kavish bank</h1>
-        <div id="balance-box">
-            <p id="balance-label">Available balance</p>
-            <p id="balance">1000</p>
-        </div>
-        <div id="entry-box">
-            <label id="amount-label" for="amount">Enter amount</label>
-            <input type="number" id="amount" placeholder="0">
-        </div>
-        <div id="button-box">
-            <button class="action credit" id="credit-btn">Credit</button>
-            <button class="action debit" id="debit-btn">Debit</button>
-        </div>
-        <p id="message"></p>
-        <p id="note">Terms and conditions apply</p>
+    <div class="form-card">
+        <h1>Event Registration Form</h1>
+        <p>Enter your details to register.</p>
+        <form id="eventForm">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" required minlength="3" placeholder="Enter your name">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="Enter your email">
+            <label for="age">Age</label>
+            <input type="number" id="age" required min="8" max="18" placeholder="Enter your age">
+            <label for="eventName">Choose Event</label>
+            <select id="eventName" required>
+                <option value="">Select an event</option>
+                <option value="Science Fair">Science Fair</option>
+                <option value="Coding Workshop">Coding Workshop</option>
+                <option value="Art Competition">Art Competition</option>
+                <option value="Sports Day">Sports Day</option>
+            </select>
+            <button type="button" onclick="registerEvent()">Register Now</button>
+        </form>
+        <div id="feedback"></div>
     </div>
+    <script>
+        function registerEvent() {
+            const form = document.getElementById("eventForm");
+            const feedback = document.getElementById("feedback");
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const studentName = document.getElementById("studentName").value;
+            const email = document.getElementById("email").value;
+            const age = document.getElementById("age").value;
+            const eventName = document.getElementById("eventName").value;
+            const passNumber = Math.floor(Math.random() * 9000) + 1000;
+
+            feedback.className = "success";
+            feedback.innerHTML =
+                "Registration Successful!<br>" +
+                "Name: " + studentName + "<br>" +
+                "Email: " + email + "<br>" +
+                "Age: " + age + "<br>" +
+                "Event: " + eventName + "<br>" +
+                "Pass: EVT-" + passNumber;
+        }
+    </script>
 </body>
 </html>
